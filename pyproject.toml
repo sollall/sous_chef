@@ -1,0 +1,22 @@
+[project]
+name = "sous-chef"
+version = "0.1.0"
+description = "中間管理層代替システム MVP（情報集約・要約・一次スクリーニングをLLMに代替）"
+requires-python = ">=3.11"
+dependencies = [
+    "sqlalchemy>=2.0",
+    "PyGithub>=2.3",
+    "anthropic>=0.40",
+    "slack-bolt>=1.20",
+    "python-dotenv>=1.0",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
