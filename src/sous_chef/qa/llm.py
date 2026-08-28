@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from anthropic import Anthropic
 
 from sous_chef.config import settings
-from sous_chef.db.models import ActivityLog
+from sous_chef.qa.activity_source import ActivityEntry
 
 _SYSTEM_PROMPT = """\
 あなたは部長向けに現場の状況を要約して報告するアシスタントです。以下のルールを厳守してください。
@@ -34,7 +34,7 @@ class QAResult:
     targets: list[str]
 
 
-def _format_entry(entry: ActivityLog) -> str:
+def _format_entry(entry: ActivityEntry) -> str:
     verified_note = ""
     if entry.verified_status is not None and entry.verified_status != entry.self_reported_status:
         verified_note = f" [⚠️自己申告={entry.self_reported_status} / 検証済み={entry.verified_status}]"
@@ -45,7 +45,7 @@ def _format_entry(entry: ActivityLog) -> str:
     )
 
 
-def answer_question(question: str, entries: list[ActivityLog]) -> QAResult:
+def answer_question(question: str, entries: list[ActivityEntry]) -> QAResult:
     if not entries:
         return QAResult(
             answer="関連する活動ログが見つかりませんでした。対象期間やキーワードを変えて再度お試しください。",
